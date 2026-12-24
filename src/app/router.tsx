@@ -7,6 +7,7 @@ import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { TermsPage } from '@/pages/TermsPage';
+import { ToolPlaceholderPage } from '@/pages/ToolPlaceholderPage';
 import { ToolsPage } from '@/pages/ToolsPage';
 
 export const routes = [
@@ -16,6 +17,7 @@ export const routes = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'tools', element: <ToolsPage /> },
+      { path: 'tools/:slug', element: <ToolPlaceholderPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
