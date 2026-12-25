@@ -76,8 +76,10 @@ describe('UtilityBox Phase 1 UI & Routing', () => {
     cleanup();
 
     renderAt('/tools/json-formatter');
-    expect(screen.getByRole('heading', { name: 'JSON Formatter' })).toBeInTheDocument();
-    expect(screen.getByText('Coming Soon')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'JSON Formatter', level: 1 }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Coming Soon').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('link', { name: 'Back to All Tools' })).toBeInTheDocument();
   });
 

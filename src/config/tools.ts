@@ -55,7 +55,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Reduce image file size in your browser while balancing visual quality.',
     category: 'image',
     icon: Minimize2,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'image-resizer',

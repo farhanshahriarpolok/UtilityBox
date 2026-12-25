@@ -34,12 +34,23 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs font-medium text-[var(--color-primary)]">
-        <span>Open tool</span>
-        <ArrowRight
-          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
+      <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs font-medium">
+        <span
+          className={
+            tool.status === 'ready'
+              ? 'text-[var(--color-success)]'
+              : 'text-[var(--color-text-muted)]'
+          }
+        >
+          {tool.status === 'ready' ? 'Available' : 'Coming Soon'}
+        </span>
+        <span className="inline-flex items-center gap-1 text-[var(--color-primary)]">
+          <span>Open tool</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
       </div>
     </Link>
   );

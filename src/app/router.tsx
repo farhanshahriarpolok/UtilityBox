@@ -8,6 +8,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { TermsPage } from '@/pages/TermsPage';
 import { ToolPlaceholderPage } from '@/pages/ToolPlaceholderPage';
+import { LazyImageCompressorPage } from '@/pages/tools/LazyImageCompressorPage';
 import { ToolsPage } from '@/pages/ToolsPage';
 
 export const routes = [
@@ -17,6 +18,7 @@ export const routes = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'tools', element: <ToolsPage /> },
+      { path: 'tools/image-compressor', element: <LazyImageCompressorPage /> },
       { path: 'tools/:slug', element: <ToolPlaceholderPage /> },
       { path: 'categories', element: <CategoriesPage /> },
       { path: 'about', element: <AboutPage /> },
