@@ -1,91 +1,56 @@
 # UtilityBox
 
-UtilityBox is an all-in-one, client-side online utility tools platform built with a feature-based modular architecture.
+UtilityBox is an all-in-one, browser-based online utility tools platform built with React, TypeScript, Vite, and Tailwind CSS.
 
-## Current Development Status
-
-**Phase 3.1 — All Eight MVP Utility Tools Implemented (Ready for Final Review).**
+## Available Tools
 
 All eight MVP tools run locally in the browser with route-level `React.lazy` code splitting:
 
-1. **Image Compressor** (`/tools/image-compressor`) — Available
-2. **Image Resizer** (`/tools/image-resizer`) — Available
-3. **QR Code Generator** (`/tools/qr-generator`) — Available
-4. **Word Counter** (`/tools/word-counter`) — Available
-5. **JSON Formatter** (`/tools/json-formatter`) — Available
-6. **Age Calculator** (`/tools/age-calculator`) — Available
-7. **Unit Converter** (`/tools/unit-converter`) — Available
-8. **Typing Speed Test** (`/tools/typing-speed-test`) — Available
+1. **Image Compressor** (`/tools/image-compressor`) — Compress JPEG, PNG, and WebP images with size comparison and transparency handling.
+2. **Image Resizer** (`/tools/image-resizer`) — Resize JPEG, PNG, and WebP images with aspect-ratio lock and presets.
+3. **QR Code Generator** (`/tools/qr-generator`) — Generate scannable QR codes with contrast warnings and PNG/SVG downloads.
+4. **Word Counter** (`/tools/word-counter`) — Count words, characters, sentences, paragraphs, and reading time (including Bangla and emoji).
+5. **JSON Formatter** (`/tools/json-formatter`) — Validate, pretty-print, and minify JSON with line/column syntax feedback.
+6. **Age Calculator** (`/tools/age-calculator`) — Calculate exact calendar age, total days lived, and next birthday countdown.
+7. **Unit Converter** (`/tools/unit-converter`) — Convert Length, Weight / Mass, Temperature, and Volume units.
+8. **Typing Speed Test** (`/tools/typing-speed-test`) — 30s and 60s typing tests with live WPM and accuracy metrics.
 
 ## Technology Stack
 
-- **UI & Routing**: React, TypeScript, React Router, Lucide React
+- **UI & Routing**: React 19, TypeScript, React Router, Lucide React
 - **QR Rendering**: `qrcode` (MIT)
-- **Styling**: Tailwind CSS (`@tailwindcss/vite`)
-- **Build Tool**: Vite (with route-level `React.lazy` code splitting for every tool)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Build Tool**: Vite 7
 - **Testing**: Vitest, React Testing Library, Playwright, `jsqr` (dev test verification)
-- **Target Hosting**: Cloudflare Pages
+- **Hosting Target**: Cloudflare Pages
 
-## Project Structure
+## Documentation
 
-```text
-UtilityBox/
-├── public/                 # Static assets (favicon.svg, robots.txt)
-├── src/
-│   ├── app/                # Application entry, providers, and router
-│   ├── components/         # Shared UI, layout, navigation, and tool shell components
-│   ├── config/             # Site, navigation, and centralized tool registry
-│   ├── features/tools/     # Feature-based modules for all 8 utility tools
-│   ├── hooks/              # Shared React hooks (theme, document title)
-│   ├── pages/              # Route page components and lazy tool wrappers
-│   ├── styles/             # Global styles and CSS design tokens
-│   ├── test/               # Vitest setup and unit/component tests
-│   ├── types/              # Shared TypeScript types
-│   └── utils/              # Pure utility functions (byte formatting, blob download)
-├── tests/e2e/              # Playwright end-to-end tests
-└── .github/workflows/      # Future CI/CD workflow definitions
-```
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Tools Reference](docs/TOOLS.md)
+- [SEO & Metadata Decisions](docs/SEO.md)
+- [CI/CD & Testing Guide](docs/CI.md)
+- [Cloudflare Pages Deployment Guide](docs/DEPLOYMENT.md)
+- [Privacy Policy](docs/PRIVACY.md) | [Terms of Use](docs/TERMS.md)
+- [Accessibility Baseline](docs/audits/ACCESSIBILITY_BASELINE.md) | [Performance Baseline](docs/audits/PERFORMANCE_BASELINE.md)
 
 ## Getting Started
 
-### Installation
-
 ```bash
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-### Build
-
-```bash
-npm run build
-```
-
-### Linting & Typechecking
+### Build & Quality Checks
 
 ```bash
 npm run lint
 npm run typecheck
-```
-
-### Testing
-
-```bash
-# Run unit/component tests once
 npm run test -- --run
-
-# Run unit/component tests in watch mode
-npm run test:watch
-
-# Run Playwright end-to-end tests
+npm run build
 npm run test:e2e
 ```
 
-## SEO Note
+## License
 
-Individual tool routes update `document.title` and `<meta name="description">` dynamically on navigation. Because UtilityBox is currently a client-rendered SPA, prerendering or static site generation (SSG) remains a future evaluation item prior to public launch.
+[MIT](LICENSE)

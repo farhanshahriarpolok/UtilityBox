@@ -1,25 +1,31 @@
 import { useEffect } from 'react';
-import { SITE_CONFIG } from '@/config/site';
+import { useLocation } from 'react-router';
+import { applyRouteMeta, getRouteMeta, PLACEHOLDER_SITE_ORIGIN } from '@/lib/seo';
 
-const DEFAULT_TITLE = `${SITE_CONFIG.name} — All-in-One Online Utility Tools`;
+export function useDocumentTitle(
+  title: string,
+  description?: string,
+  canonicalPath?: string,
+): void {
+  const { pathname } = useLocation();
 
-export function useDocumentTitle(title: string, description?: string): void {
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = title;
+    const fallback = getRouteMeta(pathname);
+    applyRouteMeta({
+      title,
+      description: description ?? fallback.description,
+      canonical: canonicalPath
+        ? `${PLACEHOLDER_SITE_ORIGIN}${canonicalPath}`
+        : fallback.canonical,
+      ogType: 'website',
+    });
+  }, [title, description, canonicalPath, pathname]);
+}
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const previousDesc = metaDesc?.getAttribute('content') ?? null;
+export function useRouteMeta(): void {
+  const { pathname } = useLocation();
 
-    if (description && metaDesc) {
-      metaDesc.setAttribute('content', description);
-    }
-
-    return () => {
-      document.title = previousTitle || DEFAULT_TITLE;
-      if (metaDesc && previousDesc !== null) {
-        metaDesc.setAttribute('content', previousDesc);
-      }
-    };
-  }, [title, description]);
+  useEffect(() => {
+    applyRouteMeta(getRouteMeta(pathname));
+  }, [pathname]);
 }

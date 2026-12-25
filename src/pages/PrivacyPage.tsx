@@ -6,41 +6,48 @@ export function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-base text-[var(--color-text-muted)]">
-          How UtilityBox approaches data handling in your browser.
+          How UtilityBox handles data locally in your browser.
         </p>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm leading-relaxed text-[var(--color-text-muted)] shadow-[var(--shadow-sm)]">
+      <section className="space-y-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-sm leading-relaxed text-[var(--color-text-muted)] shadow-[var(--shadow-sm)]">
         <div className="space-y-1.5">
           <h2 className="text-base font-semibold text-[var(--color-text)]">
-            Client-Side Architecture
+            Client-Side Processing
           </h2>
           <p>
-            UtilityBox is built to run utility tools directly in your browser wherever
-            practical, without requiring user accounts or a traditional backend database.
+            UtilityBox runs all eight utility tools locally in your web browser. Images,
+            text, JSON payloads, QR inputs, and calculation values are not uploaded to a
+            UtilityBox backend server, and no user accounts are required.
           </p>
         </div>
 
         <div className="space-y-1.5">
           <h2 className="text-base font-semibold text-[var(--color-text)]">
-            Local Preferences
+            Analytics, Cookies &amp; Local Storage
           </h2>
           <p>
-            Your selected display theme (light, dark, or system) is stored locally in your
-            browser&apos;s <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-xs">localStorage</code>{' '}
-            so your preference persists between visits.
+            UtilityBox does not use third-party analytics, tracking scripts, or cookies.
+            Only your display theme preference (<code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-xs">utilitybox-theme</code>)
+            is stored in your browser&apos;s <code className="rounded bg-[var(--color-surface-muted)] px-1.5 py-0.5 text-xs">localStorage</code>.
           </p>
         </div>
 
         <div className="space-y-1.5">
           <h2 className="text-base font-semibold text-[var(--color-text)]">
-            Updates
+            Hosting &amp; Policy Updates
           </h2>
           <p>
-            This policy will be expanded as individual tools and hosting configurations
-            are finalized.
+            Standard HTTP request metadata may be processed by the static hosting provider
+            (such as Cloudflare Pages). If future features add analytics or server-side
+            processing, this policy will be updated accordingly.
           </p>
         </div>
+
+        <p className="border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-text-muted)]">
+          Disclaimer: This policy is informational and not legal advice; consult a
+          qualified professional before public launch if required for your jurisdiction.
+        </p>
       </section>
     </div>
   );

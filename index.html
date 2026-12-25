@@ -8,23 +8,23 @@
       name="description"
       content="UtilityBox is a fast, privacy-first, client-side collection of everyday online utility tools."
     />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="canonical" href="https://utilitybox.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UtilityBox — All-in-One Online Utility Tools" />
+    <meta
+      property="og:description"
+      content="UtilityBox is a fast, privacy-first, client-side collection of everyday online utility tools."
+    />
+    <meta property="og:url" content="https://utilitybox.pages.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="UtilityBox — All-in-One Online Utility Tools" />
+    <meta
+      name="twitter:description"
+      content="UtilityBox is a fast, privacy-first, client-side collection of everyday online utility tools."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (function () {
-        try {
-          var key = 'utilitybox-theme';
-          var stored = localStorage.getItem(key);
-          var theme = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var resolved = theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme;
-          var root = document.documentElement;
-          root.classList.toggle('dark', resolved === 'dark');
-          root.style.colorScheme = resolved;
-        } catch (e) {
-          // Ignore storage access errors in restricted contexts
-        }
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,8 +1,10 @@
 import { Outlet } from 'react-router';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { useRouteMeta } from '@/hooks/useDocumentTitle';
 
 export function RootLayout() {
+  useRouteMeta();
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-background)] text-[var(--color-text)]">
       <a
