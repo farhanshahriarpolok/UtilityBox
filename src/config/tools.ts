@@ -64,7 +64,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Resize images to exact pixel dimensions or aspect ratios client-side.',
     category: 'image',
     icon: Maximize2,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'qr-generator',
@@ -73,7 +73,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Create downloadable QR codes for URLs, text, and quick sharing.',
     category: 'qr-text',
     icon: QrCode,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'word-counter',
@@ -82,7 +82,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Count words, characters, sentences, and reading time in real time.',
     category: 'qr-text',
     icon: FileText,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'json-formatter',
@@ -91,7 +91,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Format, minify, and validate JSON payloads with clear syntax feedback.',
     category: 'developer',
     icon: Braces,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'age-calculator',
@@ -100,7 +100,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Calculate exact age in years, months, and days from any birth date.',
     category: 'calculator-converter',
     icon: Calendar,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'unit-converter',
@@ -109,7 +109,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Convert length, weight, temperature, and common measurement units.',
     category: 'calculator-converter',
     icon: ArrowLeftRight,
-    status: 'planned',
+    status: 'ready',
   },
   {
     id: 'typing-speed-test',
@@ -118,7 +118,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Measure typing speed in WPM and accuracy with clean timed passages.',
     category: 'productivity',
     icon: Keyboard,
-    status: 'planned',
+    status: 'ready',
   },
 ] as const;
 

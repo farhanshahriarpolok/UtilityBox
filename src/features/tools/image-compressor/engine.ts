@@ -80,7 +80,8 @@ export async function validateImageFile(
     );
   }
 
-  if (!SUPPORTED_INPUT_MIMES.includes(file.type as SupportedImageMime)) {
+  const normalizedType = file.type === 'image/jpg' ? 'image/jpeg' : file.type;
+  if (normalizedType !== '' && !SUPPORTED_INPUT_MIMES.includes(normalizedType as SupportedImageMime)) {
     throw new ImageCompressionError(
       'UNSUPPORTED_TYPE',
       'Unsupported file format. Please select a JPEG, PNG, or WebP image.',
@@ -100,7 +101,7 @@ export async function validateImageFile(
   assertNotAborted(signal);
 
   const detectedMime = detectImageMimeFromBytes(new Uint8Array(headerBuffer));
-  if (!detectedMime || detectedMime !== file.type) {
+  if (!detectedMime || (normalizedType !== '' && detectedMime !== normalizedType)) {
     throw new ImageCompressionError(
       'UNSUPPORTED_TYPE',
       'The file content does not match a valid JPEG, PNG, or WebP image.',

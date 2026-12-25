@@ -67,7 +67,7 @@ describe('UtilityBox Phase 1 UI & Routing', () => {
     expect(screen.getByText(/Showing/i)).toHaveTextContent('2 tools');
   });
 
-  it('renders categories page and individual tool placeholder routes', () => {
+  it('renders categories page and individual tool placeholder routes', async () => {
     renderAt('/categories');
     for (const category of TOOL_CATEGORIES) {
       expect(screen.getByRole('heading', { name: category.label })).toBeInTheDocument();
@@ -75,12 +75,14 @@ describe('UtilityBox Phase 1 UI & Routing', () => {
 
     cleanup();
 
-    renderAt('/tools/json-formatter');
+    await act(async () => {
+      renderAt('/tools/json-formatter');
+    });
     expect(
-      screen.getByRole('heading', { name: 'JSON Formatter', level: 1 }),
+      await screen.findByRole('heading', { name: 'JSON Formatter', level: 1 }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText('Coming Soon').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('link', { name: 'Back to All Tools' })).toBeInTheDocument();
+    expect(screen.getAllByText('Available').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('button', { name: 'Format JSON' })).toBeInTheDocument();
   });
 
   it('renders the not found page for unknown routes and unknown tools', () => {

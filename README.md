@@ -4,28 +4,26 @@ UtilityBox is an all-in-one, client-side online utility tools platform built wit
 
 ## Current Development Status
 
-**Phase 2.1 — Shared Tool Architecture & Image Compressor Implemented.**
+**Phase 3.1 — All Eight MVP Utility Tools Implemented (Ready for Final Review).**
 
-- **Available**: Image Compressor (`/tools/image-compressor`)
-- **Planned (Coming Soon placeholders)**: Image Resizer, QR Code Generator, Word Counter, JSON Formatter, Age Calculator, Unit Converter, Typing Speed Test.
+All eight MVP tools run locally in the browser with route-level `React.lazy` code splitting:
 
-## Planned MVP Tools
-
-1. **Image Compressor** (`src/features/tools/image-compressor/`) — **Available**
-2. Image Resizer (`src/features/tools/image-resizer/`) — Planned
-3. QR Code Generator (`src/features/tools/qr-generator/`) — Planned
-4. Word Counter (`src/features/tools/word-counter/`) — Planned
-5. JSON Formatter (`src/features/tools/json-formatter/`) — Planned
-6. Age Calculator (`src/features/tools/age-calculator/`) — Planned
-7. Unit Converter (`src/features/tools/unit-converter/`) — Planned
-8. Typing Speed Test (`src/features/tools/typing-speed-test/`) — Planned
+1. **Image Compressor** (`/tools/image-compressor`) — Available
+2. **Image Resizer** (`/tools/image-resizer`) — Available
+3. **QR Code Generator** (`/tools/qr-generator`) — Available
+4. **Word Counter** (`/tools/word-counter`) — Available
+5. **JSON Formatter** (`/tools/json-formatter`) — Available
+6. **Age Calculator** (`/tools/age-calculator`) — Available
+7. **Unit Converter** (`/tools/unit-converter`) — Available
+8. **Typing Speed Test** (`/tools/typing-speed-test`) — Available
 
 ## Technology Stack
 
 - **UI & Routing**: React, TypeScript, React Router, Lucide React
+- **QR Rendering**: `qrcode` (MIT)
 - **Styling**: Tailwind CSS (`@tailwindcss/vite`)
-- **Build Tool**: Vite (with route-level `React.lazy` code splitting for tools)
-- **Testing**: Vitest, React Testing Library, Playwright
+- **Build Tool**: Vite (with route-level `React.lazy` code splitting for every tool)
+- **Testing**: Vitest, React Testing Library, Playwright, `jsqr` (dev test verification)
 - **Target Hosting**: Cloudflare Pages
 
 ## Project Structure
@@ -37,9 +35,9 @@ UtilityBox/
 │   ├── app/                # Application entry, providers, and router
 │   ├── components/         # Shared UI, layout, navigation, and tool shell components
 │   ├── config/             # Site, navigation, and centralized tool registry
-│   ├── features/tools/     # Feature-based modules for each utility tool
+│   ├── features/tools/     # Feature-based modules for all 8 utility tools
 │   ├── hooks/              # Shared React hooks (theme, document title)
-│   ├── pages/              # Route page components and lazy tool pages
+│   ├── pages/              # Route page components and lazy tool wrappers
 │   ├── styles/             # Global styles and CSS design tokens
 │   ├── test/               # Vitest setup and unit/component tests
 │   ├── types/              # Shared TypeScript types

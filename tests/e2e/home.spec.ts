@@ -59,11 +59,11 @@ test.describe('UtilityBox Phase 1 E2E', () => {
     await page.getByRole('button', { name: 'Image Tools' }).click();
     await expect(page.getByText('Showing 2 tools')).toBeVisible();
 
-    // 6. Tool cards navigate to their tool / placeholder pages
+    // 6. Tool cards navigate to their tool pages
     await page.getByRole('link', { name: /Image Resizer/i }).click();
     await expect(page).toHaveURL(/\/tools\/image-resizer$/);
-    await expect(page.getByRole('heading', { name: 'Image Resizer' })).toBeVisible();
-    await expect(page.getByText('Coming Soon').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Image Resizer', level: 1 })).toBeVisible();
+    await expect(page.getByText('Available', { exact: true }).first()).toBeVisible();
 
     // 9. Unknown routes show Not Found
     await page.goto('/does-not-exist');
